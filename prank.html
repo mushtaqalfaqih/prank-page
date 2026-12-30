@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فحص النظام</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b1020; color: #e5e7eb; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .box { max-width: 440px; width: 92%; background: #111827; border: 1px solid #374151; border-radius: 14px; padding: 24px; text-align: center; }
+    .bar { height: 10px; background: #1f2937; border-radius: 999px; overflow: hidden; margin: 18px 0; }
+    .fill { height: 100%; width: 0%; background: #22c55e; transition: width 0.25s ease; }
+    .badge { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: #14532d; color: #86efac; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 id="title">جارٍ فحص النظام الوهمي...</h2>
+    <p id="status">تهيئة مؤشرات الأداء والذاكرة...</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div id="reveal" style="display:none;">
+      <span class="badge">مقلب آمن 100% 😄</span>
+      <p>لا يوجد أي اختراق أو وصول لملفاتك — مجرد صفحة HTML بسيطة للمزاح.</p>
+    </div>
+  </div>
+  <script>
+    const steps = [
+      [25, "فحص مستوى البطارية..."],
+      [55, "التحقق من سرعة الشاشة..."],
+      [85, "تحليل مستوى الفكاهة..."],
+      [100, "اكتمل الفحص!"]
+    ];
+    let i = 0;
+    const fill = document.getElementById("fill");
+    const status = document.getElementById("status");
+    const title = document.getElementById("title");
+    const reveal = document.getElementById("reveal");
+    const timer = setInterval(() => {
+      if (i >= steps.length) {
+        clearInterval(timer);
+        title.textContent = "تم كشف المقلب!";
+        reveal.style.display = "block";
+        return;
+      }
+      fill.style.width = steps[i][0] + "%";
+      status.textContent = steps[i][1];
+      i++;
+    }, 900);
+  </script>
+</body>
+</html>
