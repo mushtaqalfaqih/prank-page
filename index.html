@@ -3,48 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فحص النظام</title>
+  <title>SYSTEM_ACCESS // ROOT</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0b1020; color: #e5e7eb; display: grid; place-items: center; min-height: 100vh; margin: 0; }
-    .box { max-width: 440px; width: 92%; background: #111827; border: 1px solid #374151; border-radius: 14px; padding: 24px; text-align: center; }
-    .bar { height: 10px; background: #1f2937; border-radius: 999px; overflow: hidden; margin: 18px 0; }
-    .fill { height: 100%; width: 0%; background: #22c55e; transition: width 0.25s ease; }
-    .badge { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: #14532d; color: #86efac; font-size: 14px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #030703;
+      color: #00ff41;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .terminal {
+      width: 100%;
+      max-width: 560px;
+      background: #071007;
+      border: 1px solid #00ff41;
+      border-radius: 10px;
+      box-shadow: 0 0 24px rgba(0, 255, 65, 0.2);
+      overflow: hidden;
+    }
+    .topbar {
+      background: #0d1f0d;
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #00ff4144;
+      direction: ltr;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #00ff41; opacity: 0.75; }
+    .body {
+      padding: 18px;
+      min-height: 300px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .log { direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-word; }
+    .warn { color: #facc15; }
+    .danger { color: #ff3b3b; font-weight: bold; }
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 16px;
+      background: #00ff41;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .progress-wrap {
+      margin-top: 14px;
+      border: 1px solid #00ff41;
+      height: 14px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00aa2b, #00ff41);
+      transition: width 0.25s linear;
+    }
+    .reveal {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px dashed #00ff41;
+      border-radius: 8px;
+      background: #0b1c0b;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+    }
+    .reveal h2 { margin: 0 0 8px; color: #86efac; }
+    .reveal p { margin: 0 0 14px; color: #d1fae5; font-size: 15px; }
+    .btn {
+      background: #00ff41;
+      color: #031203;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2 id="title">جارٍ فحص النظام الوهمي...</h2>
-    <p id="status">تهيئة مؤشرات الأداء والذاكرة...</p>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <div id="reveal" style="display:none;">
-      <span class="badge">مقلب آمن 100% 😄</span>
-      <p>لا يوجد أي اختراق أو وصول لملفاتك — مجرد صفحة HTML بسيطة للمزاح.</p>
+  <div class="terminal">
+    <div class="topbar">
+      <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <span>root@device-scanner:~#</span>
+    </div>
+    <div class="body">
+      <div id="log" class="log"></div><span id="cursor" class="cursor"></span>
+      <div id="pWrap" class="progress-wrap"><div id="pFill" class="progress-fill"></div></div>
+      <div id="reveal" class="reveal">
+        <h2>هدّي أعصابك! مقلب 100% 😄</h2>
+        <p>لا يوجد أي اختراق أو وصول لملفاتك أو صورك — مجرد صفحة HTML خفيفة للمزاح.</p>
+        <button class="btn" onclick="location.reload()">إعادة المقلب</button>
+      </div>
     </div>
   </div>
+
   <script>
-    const steps = [
-      [25, "فحص مستوى البطارية..."],
-      [55, "التحقق من سرعة الشاشة..."],
-      [85, "تحليل مستوى الفكاهة..."],
-      [100, "اكتمل الفحص!"]
+    const lines = [
+      { text: "[INIT] Establishing secure shell...", cls: "" },
+      { text: "[OK] Target browser detected.", cls: "" },
+      { text: "[SCAN] Reading battery & screen metrics...", cls: "" },
+      { text: "[WARN] Accessing WhatsApp stickers folder...", cls: "warn" },
+      { text: "[WARN] Found 412 saved memes...", cls: "warn" },
+      { text: "[ALERT] Bypassing firewall... 100%", cls: "danger" },
+      { text: "[UPLOAD] Transferring secret files to server...", cls: "danger", bar: true },
+      { text: "[COUNTDOWN] Completing operation in 3... 2... 1...", cls: "danger" }
     ];
-    let i = 0;
-    const fill = document.getElementById("fill");
-    const status = document.getElementById("status");
-    const title = document.getElementById("title");
+
+    const logEl = document.getElementById("log");
+    const pWrap = document.getElementById("pWrap");
+    const pFill = document.getElementById("pFill");
     const reveal = document.getElementById("reveal");
-    const timer = setInterval(() => {
-      if (i >= steps.length) {
-        clearInterval(timer);
-        title.textContent = "تم كشف المقلب!";
+    const cursor = document.getElementById("cursor");
+
+    let idx = 0;
+    function nextLine() {
+      if (idx >= lines.length) {
+        cursor.style.display = "none";
         reveal.style.display = "block";
         return;
       }
-      fill.style.width = steps[i][0] + "%";
-      status.textContent = steps[i][1];
-      i++;
-    }, 900);
+      const item = lines[idx++];
+      const div = document.createElement("div");
+      if (item.cls) div.className = item.cls;
+      div.textContent = item.text;
+      logEl.appendChild(div);
+
+      if (item.bar) {
+        pWrap.style.display = "block";
+        let pct = 0;
+        const t = setInterval(() => {
+          pct += 20;
+          pFill.style.width = pct + "%";
+          if (pct >= 100) {
+            clearInterval(t);
+            setTimeout(nextLine, 700);
+          }
+        }, 300);
+      } else {
+        setTimeout(nextLine, 850);
+      }
+    }
+    setTimeout(nextLine, 500);
   </script>
 </body>
 </html>
